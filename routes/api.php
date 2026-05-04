@@ -29,6 +29,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // Admin: User Management
     Route::get('/users', [AuthController::class, 'getUsers']);
     Route::post('/users', [AuthController::class, 'createUser']);
+    Route::put('/users/{id}', [AuthController::class, 'updateUser']);
+    Route::post('/users/{id}/change-password', [AuthController::class, 'changeUserPassword']);
     Route::delete('/users/{id}', [AuthController::class, 'deleteUser']);
 
     // Archives (Soft Deleted Items)

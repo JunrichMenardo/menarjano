@@ -29,6 +29,19 @@ const AccountSettings = () => {
         role: 'stock_manager',
     });
 
+    const [editingUser, setEditingUser] = useState(null);
+    const [editForm, setEditForm] = useState({
+        name: '',
+        email: '',
+        role: 'stock_manager',
+    });
+
+    const [changingPasswordUser, setChangingPasswordUser] = useState(null);
+    const [changePasswordForm, setChangePasswordForm] = useState({
+        password: '',
+        password_confirmation: '',
+    });
+
     useEffect(() => {
         if (user) {
             setProfileForm({
@@ -124,6 +137,75 @@ const AccountSettings = () => {
             fetchUsers();
         } catch (err) {
             error(err.response?.data?.message || 'Failed to delete user');
+        }
+    };
+
+    const openEditModal = (u) => {
+        setEditingUser(u);
+        setEditForm({
+            name: u.name,
+            email: u.email,
+            role: u.role,
+        });
+    };
+
+    const closeEditModal = () => {
+        setEditingUser(null);
+        setEditForm({
+            name: '',
+            email: '',
+            role: 'stock_manager',
+        });
+    };
+
+    const handleUpdateUser = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        try {
+            await api.put(`/users/${editingUser.id}`, editForm);
+            success('User updated successfully');
+            closeEditModal();
+            fetchUsers();
+        } catch (err) {
+            error(err.response?.data?.message || 'Failed to update user');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const openChangePasswordModal = (u) => {
+        setChangingPasswordUser(u);
+        setChangePasswordForm({
+            password: '',
+            password_confirmation: '',
+        });
+    };
+
+    const closeChangePasswordModal = () => {
+        setChangingPasswordUser(null);
+        setChangePasswordForm({
+            password: '',
+            password_confirmation: '',
+        });
+    };
+
+    const handleChangeUserPassword = async (e) => {
+        e.preventDefault();
+        if (changePasswordForm.password !== changePasswordForm.password_confirmation) {
+            error('Passwords do not match');
+            return;
+        }
+        setLoading(true);
+        try {
+            await api.post(`/users/${changingPasswordUser.id}/change-password`, {
+                password: changePasswordForm.password,
+            });
+            success(`Password for "${changingPasswordUser.name}" changed successfully`);
+            closeChangePasswordModal();
+        } catch (err) {
+            error(err.response?.data?.message || 'Failed to change password');
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -378,23 +460,170 @@ const AccountSettings = () => {
                                                 {new Date(u.created_at).toLocaleDateString()}
                                             </td>
                                             <td>
-                                                {u.id !== user?.id && (
-                                                    <button
-                                                        className="table__action-btn table__action-btn--delete"
-                                                        onClick={() => handleDeleteUser(u.id, u.name)}
-                                                        title="Delete User"
-                                                    >
-                                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                        </svg>
-                                                    </button>
-                                                )}
+                                                <div className="table__actions">
+                                                    {u.id !== user?.id && (
+                                                        <>
+                                                            <button
+                                                                className="table__action-btn"
+                                                                onClick={() => openEditModal(u)}
+                                                                title="Edit User"
+                                                                style={{ color: '#3b82f6' }}
+                                                            >
+                                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                                </svg>
+                                                            </button>
+                                                            <button
+                                                                className="table__action-btn"
+                                                                onClick={() => openChangePasswordModal(u)}
+                                                                title="Change Password"
+                                                                style={{ color: '#f59e0b' }}
+                                                            >
+                                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                                                                </svg>
+                                                            </button>
+                                                            <button
+                                                                className="table__action-btn table__action-btn--delete"
+                                                                onClick={() => handleDeleteUser(u.id, u.name)}
+                                                                title="Delete User"
+                                                            >
+                                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                                </svg>
+                                                            </button>
+                                                        </>
+                                                    )}
+                                                </div>
                                             </td>
                                         </tr>
                                     ))
                                 )}
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            )}
+
+            {/* Edit User Modal */}
+            {editingUser && (
+                <div style={{
+                    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundColor: 'rgba(0, 0, 0, 0.5)', display: 'flex',
+                    alignItems: 'center', justifyContent: 'center', zIndex: 1000
+                }}>
+                    <div style={{
+                        backgroundColor: 'white', borderRadius: '0.75rem',
+                        width: '100%', maxWidth: '500px', padding: '1.5rem'
+                    }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                            <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 600 }}>
+                                Edit User: {editingUser.name}
+                            </h3>
+                            <button onClick={closeEditModal} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ width: 24, height: 24, color: '#64748b' }}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <form onSubmit={handleUpdateUser}>
+                            <div className="form__group">
+                                <label className="form__label form__label--required">Name</label>
+                                <input
+                                    className="form__input"
+                                    type="text"
+                                    value={editForm.name}
+                                    onChange={(e) => setEditForm({...editForm, name: e.target.value})}
+                                    required
+                                />
+                            </div>
+                            <div className="form__group">
+                                <label className="form__label form__label--required">Email</label>
+                                <input
+                                    className="form__input"
+                                    type="email"
+                                    value={editForm.email}
+                                    onChange={(e) => setEditForm({...editForm, email: e.target.value})}
+                                    required
+                                />
+                            </div>
+                            <div className="form__group">
+                                <label className="form__label form__label--required">Role</label>
+                                <select
+                                    className="form__input"
+                                    value={editForm.role}
+                                    onChange={(e) => setEditForm({...editForm, role: e.target.value})}
+                                    required
+                                >
+                                    <option value="stock_manager">Stock Manager</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', marginTop: '1rem' }}>
+                                <button type="button" className="btn btn--secondary" onClick={closeEditModal}>
+                                    Cancel
+                                </button>
+                                <button type="submit" className="btn btn--primary" disabled={loading}>
+                                    {loading ? 'Saving...' : 'Save Changes'}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Change Password Modal */}
+            {changingPasswordUser && (
+                <div style={{
+                    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundColor: 'rgba(0, 0, 0, 0.5)', display: 'flex',
+                    alignItems: 'center', justifyContent: 'center', zIndex: 1000
+                }}>
+                    <div style={{
+                        backgroundColor: 'white', borderRadius: '0.75rem',
+                        width: '100%', maxWidth: '400px', padding: '1.5rem'
+                    }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                            <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 600 }}>
+                                Change Password: {changingPasswordUser.name}
+                            </h3>
+                            <button onClick={closeChangePasswordModal} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ width: 24, height: 24, color: '#64748b' }}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <form onSubmit={handleChangeUserPassword}>
+                            <div className="form__group">
+                                <label className="form__label form__label--required">New Password</label>
+                                <input
+                                    className="form__input"
+                                    type="password"
+                                    value={changePasswordForm.password}
+                                    onChange={(e) => setChangePasswordForm({...changePasswordForm, password: e.target.value})}
+                                    required
+                                    minLength="8"
+                                />
+                            </div>
+                            <div className="form__group">
+                                <label className="form__label form__label--required">Confirm Password</label>
+                                <input
+                                    className="form__input"
+                                    type="password"
+                                    value={changePasswordForm.password_confirmation}
+                                    onChange={(e) => setChangePasswordForm({...changePasswordForm, password_confirmation: e.target.value})}
+                                    required
+                                />
+                            </div>
+                            <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', marginTop: '1rem' }}>
+                                <button type="button" className="btn btn--secondary" onClick={closeChangePasswordModal}>
+                                    Cancel
+                                </button>
+                                <button type="submit" className="btn btn--primary" disabled={loading}>
+                                    {loading ? 'Changing...' : 'Change Password'}
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             )}

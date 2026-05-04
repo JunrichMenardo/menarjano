@@ -3,6 +3,105 @@ import { Link } from 'react-router-dom';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
 
+// Simple Calendar Component
+const Calendar = () => {
+    const [currentDate, setCurrentDate] = useState(new Date());
+    const [selectedDate, setSelectedDate] = useState(new Date());
+
+    const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    const getDaysInMonth = (year, month) => new Date(year, month + 1, 0).getDate();
+    const getFirstDayOfMonth = (year, month) => new Date(year, month, 1).getDay();
+
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const daysInMonth = getDaysInMonth(year, month);
+    const firstDay = getFirstDayOfMonth(year, month);
+
+    const prevMonth = () => setCurrentDate(new Date(year, month - 1, 1));
+    const nextMonth = () => setCurrentDate(new Date(year, month + 1, 1));
+
+    const isToday = (day) => {
+        const today = new Date();
+        return day === today.getDate() &&
+               month === today.getMonth() &&
+               year === today.getFullYear();
+    };
+
+    const isSelected = (day) => {
+        return day === selectedDate.getDate() &&
+               month === selectedDate.getMonth() &&
+               year === selectedDate.getFullYear();
+    };
+
+    const days = [];
+    // Empty cells before first day
+    for (let i = 0; i < firstDay; i++) {
+        days.push(<div key={`empty-${i}`} style={{ padding: '0.5rem' }} />);
+    }
+    // Days of month
+    for (let day = 1; day <= daysInMonth; day++) {
+        days.push(
+            <button
+                key={day}
+                onClick={() => setSelectedDate(new Date(year, month, day))}
+                style={{
+                    padding: '0.5rem',
+                    border: 'none',
+                    background: isSelected(day) ? '#3b82f6' : isToday(day) ? '#dbeafe' : 'transparent',
+                    color: isSelected(day) ? 'white' : isToday(day) ? '#1d4ed8' : '#374151',
+                    borderRadius: '0.375rem',
+                    cursor: 'pointer',
+                    fontSize: '0.875rem',
+                    fontWeight: isToday(day) || isSelected(day) ? 600 : 400,
+                }}
+            >
+                {day}
+            </button>
+        );
+    }
+
+    return (
+        <div className="card" style={{ height: 'fit-content' }}>
+            <div className="card__header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <button onClick={prevMonth} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.25rem' }}>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ width: 20, height: 20, color: '#64748b' }}>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <h3 className="card__title" style={{ margin: 0, fontSize: '1rem' }}>
+                    {monthNames[month]} {year}
+                </h3>
+                <button onClick={nextMonth} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.25rem' }}>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ width: 20, height: 20, color: '#64748b' }}>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+            <div className="card__body" style={{ padding: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.25rem', marginBottom: '0.5rem' }}>
+                    {daysOfWeek.map(day => (
+                        <div key={day} style={{ textAlign: 'center', fontSize: '0.75rem', fontWeight: 600, color: '#6b7280', padding: '0.25rem' }}>
+                            {day}
+                        </div>
+                    ))}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.25rem' }}>
+                    {days}
+                </div>
+            </div>
+            <div className="card__footer" style={{ textAlign: 'center', color: '#6b7280', fontSize: '0.875rem' }}>
+                Selected: {selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+            </div>
+        </div>
+    );
+};
+
 const Dashboard = () => {
     const [stats, setStats] = useState(null);
     const [recentTransactions, setRecentTransactions] = useState([]);
@@ -97,6 +196,8 @@ const Dashboard = () => {
             </div>
 
             <div className="dashboard-page__tables">
+                <Calendar />
+
                 <div className="dashboard-page__table">
                     <div className="dashboard-page__table-header">
                         <h3 className="dashboard-page__table-title">Low Stock Alert</h3>

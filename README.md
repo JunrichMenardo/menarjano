@@ -1,64 +1,359 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Inventory Management System
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel + React inventory management system with role-based access control, archiving functionality, and comprehensive stock tracking.
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend**: Laravel 10.x
+- **Frontend**: React.js
+- **Database**: MySQL
+- **Authentication**: Laravel Sanctum
+- **Build Tool**: Laravel Mix
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### User Management
+- Two user roles: **Admin** and **Stock Manager**
+- Admin-only user management (create, edit, delete users, change passwords)
+- Profile settings and password change for all users
 
-## Learning Laravel
+### Product Management
+- Create, read, update, delete products
+- Product fields: Name, Brand, SKU, Description, Category, Supplier
+- Unique SKU validation
+- Archive functionality (separate from delete)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Category Management
+- Create, read, update, delete categories
+- Archive functionality
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Supplier Management
+- Create, read, update, delete suppliers
+- Fields: Name, Contact Info, Phone
+- Archive functionality
 
-## Laravel Sponsors
+### Warehouse Management
+- Create, read, update, delete warehouses
+- Fields: Name, Location
+- Archive functionality
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### Inventory Management
+- View stock levels by product and warehouse
+- Adjust inventory quantities (increase/decrease with notes)
+- Transfer stock between warehouses
+- Low stock alerts (based on reorder level)
 
-### Premium Partners
+### Purchases
+- Record stock purchases from suppliers
+- Fields: Product, Supplier, Warehouse, Quantity, Purchase Price, Date
+- Automatic inventory update on purchase
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### Sales
+- Record product sales
+- Fields: Product, Warehouse, Quantity, Sale Price, Date
+- Automatic inventory update on sale
 
-## Contributing
+### Transactions
+- View all inventory movements (purchases, sales, adjustments, transfers)
+- Filter by transaction type, product, warehouse, date range
+- Export transactions
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Archives Page
+- Two sections: **Archives** (archived items) and **Recently Deleted** (soft-deleted/trash)
+- Archives: Items explicitly archived via archive button
+- Recently Deleted: Items soft-deleted via delete button
+- Unarchive archived items
+- Restore soft-deleted items
+- Permanently delete items
+- Type filtering (Products, Categories, Suppliers, Warehouses)
+- Search and sort functionality
 
-## Code of Conduct
+### Dashboard
+- Statistics cards: Total Products, Today's Sales, Low Stock Items, Pending Orders
+- Calendar widget
+- Low stock alert table
+- Recent transactions table
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Database Schema
 
-## Security Vulnerabilities
+### Tables
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+#### users
+- id
+- name
+- email
+- password
+- role (admin, stock_manager)
+- timestamps
 
-## License
+#### categories
+- id
+- category_name
+- archived_at (nullable)
+- deleted_at (soft deletes)
+- timestamps
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+#### suppliers
+- id
+- supplier_name
+- contact_info
+- phone
+- archived_at (nullable)
+- deleted_at (soft deletes)
+- timestamps
+
+#### warehouses
+- id
+- warehouse_name
+- location
+- archived_at (nullable)
+- deleted_at (soft deletes)
+- timestamps
+
+#### products
+- id
+- product_name
+- product_brand
+- description
+- sku (unique)
+- category_id (foreign key)
+- supplier_id (foreign key, nullable)
+- archived_at (nullable)
+- deleted_at (soft deletes)
+- timestamps
+
+#### inventory
+- id
+- product_id (foreign key)
+- warehouse_id (foreign key)
+- current_quantity
+- reorder_level
+- unique (product_id, warehouse_id)
+- timestamps
+
+#### purchases
+- id
+- product_id (foreign key)
+- supplier_id (foreign key)
+- warehouse_id (foreign key)
+- quantity
+- purchase_price
+- purchase_date
+- notes
+- timestamps
+
+#### sales
+- id
+- product_id (foreign key)
+- warehouse_id (foreign key)
+- quantity
+- sale_price
+- sale_date
+- notes
+- timestamps
+
+#### transactions
+- id
+- type (purchase, sale, adjustment, transfer)
+- product_id (foreign key)
+- warehouse_id (foreign key)
+- quantity
+- transaction_date
+- notes
+- timestamps
+
+## API Endpoints
+
+### Authentication
+- `POST /api/login` - User login
+- `POST /api/logout` - User logout
+- `GET /api/me` - Get current user info
+- `POST /api/update-profile` - Update user profile
+- `POST /api/change-password` - Change own password
+
+### User Management (Admin Only)
+- `GET /api/users` - List all users
+- `POST /api/users` - Create new user
+- `PUT /api/users/{id}` - Update user
+- `POST /api/users/{id}/change-password` - Change user password
+- `DELETE /api/users/{id}` - Delete user
+
+### Archives
+- `GET /api/archives/{type}` - Get soft-deleted items by type (products, categories, suppliers, warehouses)
+- `POST /api/archives/{type}/{id}/restore` - Restore soft-deleted item
+- `DELETE /api/archives/{type}/{id}/force` - Permanently delete item
+
+### Dashboard
+- `GET /api/dashboard/stats` - Dashboard statistics
+- `GET /api/dashboard/recent-transactions` - Recent transactions
+- `GET /api/dashboard/low-stock` - Low stock items
+- `GET /api/dashboard/sales-chart` - Sales chart data
+- `GET /api/dashboard/purchases-chart` - Purchases chart data
+- `GET /api/dashboard/inventory-by-warehouse` - Inventory by warehouse
+- `GET /api/dashboard/top-products` - Top selling products
+
+### Categories
+- `GET /api/categories` - List categories
+- `POST /api/categories` - Create category
+- `GET /api/categories/{id}` - Get category
+- `PUT /api/categories/{id}` - Update category
+- `DELETE /api/categories/{id}` - Delete category
+- `GET /api/categories-all` - Get all categories (dropdown)
+- `GET /api/categories-archived` - Get archived categories
+- `POST /api/categories/{category}/archive` - Archive category
+- `POST /api/categories/{category}/unarchive` - Unarchive category
+
+### Suppliers
+- `GET /api/suppliers` - List suppliers
+- `POST /api/suppliers` - Create supplier
+- `GET /api/suppliers/{id}` - Get supplier
+- `PUT /api/suppliers/{id}` - Update supplier
+- `DELETE /api/suppliers/{id}` - Delete supplier
+- `GET /api/suppliers-all` - Get all suppliers (dropdown)
+- `GET /api/suppliers-archived` - Get archived suppliers
+- `POST /api/suppliers/{supplier}/archive` - Archive supplier
+- `POST /api/suppliers/{supplier}/unarchive` - Unarchive supplier
+
+### Warehouses
+- `GET /api/warehouses` - List warehouses
+- `POST /api/warehouses` - Create warehouse
+- `GET /api/warehouses/{id}` - Get warehouse
+- `PUT /api/warehouses/{id}` - Update warehouse
+- `DELETE /api/warehouses/{id}` - Delete warehouse
+- `GET /api/warehouses-all` - Get all warehouses (dropdown)
+- `GET /api/warehouses-archived` - Get archived warehouses
+- `POST /api/warehouses/{warehouse}/archive` - Archive warehouse
+- `POST /api/warehouses/{warehouse}/unarchive` - Unarchive warehouse
+
+### Products
+- `GET /api/products` - List products
+- `POST /api/products` - Create product
+- `GET /api/products/{id}` - Get product
+- `PUT /api/products/{id}` - Update product
+- `DELETE /api/products/{id}` - Delete product
+- `GET /api/products-low-stock` - Get low stock products
+- `GET /api/products-archived` - Get archived products
+- `POST /api/products/{product}/archive` - Archive product
+- `POST /api/products/{product}/unarchive` - Unarchive product
+
+### Inventory
+- `GET /api/inventory` - List inventory
+- `GET /api/inventory/{id}` - Get inventory item
+- `POST /api/inventory/{inventory}/adjust` - Adjust inventory quantity
+- `POST /api/inventory/transfer` - Transfer stock between warehouses
+
+### Purchases
+- `GET /api/purchases` - List purchases
+- `POST /api/purchases` - Create purchase
+- `GET /api/purchases/{id}` - Get purchase
+- `PUT /api/purchases/{id}` - Update purchase
+- `DELETE /api/purchases/{id}` - Delete purchase
+
+### Sales
+- `GET /api/sales` - List sales
+- `POST /api/sales` - Create sale
+- `GET /api/sales/{id}` - Get sale
+- `PUT /api/sales/{id}` - Update sale
+- `DELETE /api/sales/{id}` - Delete sale
+
+### Transactions
+- `GET /api/transactions` - List transactions
+- `GET /api/transactions/{id}` - Get transaction
+- `GET /api/transaction-types` - Get transaction types
+- `GET /api/transactions-export` - Export transactions
+
+## Frontend Pages
+
+- **Login** - User authentication
+- **Dashboard** - Overview with stats, calendar, low stock alerts, recent transactions
+- **Products** - Product management with archive button
+- **Categories** - Category management with archive button
+- **Suppliers** - Supplier management with archive button
+- **Warehouses** - Warehouse management with archive button
+- **Inventory** - Stock levels, adjustments, transfers
+- **Purchases** - Record stock purchases
+- **Sales** - Record product sales
+- **Transactions** - View all inventory movements
+- **Archives** - Manage archived and recently deleted items
+- **Account Settings** - Profile, password, and user management (admin only)
+
+## User Roles
+
+### Admin
+- Full access to all features
+- Can create, edit, delete users
+- Can change user passwords
+- Can access user management section in Account Settings
+
+### Stock Manager
+- Can manage products, categories, suppliers, warehouses
+- Can manage inventory (adjust, transfer)
+- Can record purchases and sales
+- Can view transactions
+- Cannot access user management
+- Cannot create/edit/delete users
+
+## Archive vs Delete
+
+### Archive
+- Sets `archived_at` timestamp
+- Item hidden from main lists
+- Can be unarchived to restore
+- Purple archive button on data tables
+- Accessible via Archives > Archives section
+
+### Delete (Soft Delete)
+- Sets `deleted_at` timestamp
+- Item moved to trash
+- Can be restored or permanently deleted
+- Red delete button on data tables
+- Accessible via Archives > Recently Deleted section
+
+## Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. Copy environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Generate application key:
+   ```bash
+   php artisan key:generate
+   ```
+
+5. Configure database in `.env`
+
+6. Run migrations:
+   ```bash
+   php artisan migrate
+   ```
+
+7. Seed database (optional):
+   ```bash
+   php artisan db:seed
+   ```
+
+8. Build frontend:
+   ```bash
+   npm run dev
+   ```
+
+9. Start development server:
+   ```bash
+   php artisan serve
+   ```
+
+## Default User
+
+After running the database seeder, a default admin user is created:
+- Email: admin@example.com
+- Password: password
+
+**Important**: Change the default password after first login.
