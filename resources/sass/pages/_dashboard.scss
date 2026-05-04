@@ -1,0 +1,125 @@
+@import '../variables';
+@import '../mixins';
+
+.dashboard-page {
+    padding: $spacing-6;
+
+    &__stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: $spacing-6;
+        margin-bottom: $spacing-6;
+
+        @include respond-to(lg) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to(sm) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__charts {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-6;
+        margin-bottom: $spacing-6;
+
+        @include respond-to(lg) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__chart {
+        @include card;
+        padding: $spacing-6;
+
+        &-title {
+            font-size: $font-size-lg;
+            font-weight: 600;
+            color: $gray-800;
+            margin-bottom: $spacing-4;
+        }
+
+        &-content {
+            height: 300px;
+        }
+    }
+
+    &__tables {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-6;
+
+        @include respond-to(lg) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__table {
+        @include card;
+        padding: 0;
+        overflow: hidden;
+
+        &-header {
+            @include flex-between;
+            padding: $spacing-4 $spacing-6;
+            border-bottom: 1px solid $border-color;
+        }
+
+        &-title {
+            font-size: $font-size-lg;
+            font-weight: 600;
+            color: $gray-800;
+        }
+
+        &-link {
+            font-size: $font-size-sm;
+            color: $primary-color;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// Simple chart styles
+.simple-chart {
+    @include flex(column, flex-end, stretch);
+    height: 100%;
+    gap: $spacing-2;
+    padding: $spacing-4 0;
+
+    &__bars {
+        @include flex(row, space-between, flex-end);
+        flex: 1;
+        gap: $spacing-2;
+    }
+
+    &__bar {
+        flex: 1;
+        background: $primary-color;
+        border-radius: $radius-sm $radius-sm 0 0;
+        min-height: 4px;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: $primary-dark;
+        }
+    }
+
+    &__labels {
+        @include flex(row, space-between, center);
+        gap: $spacing-2;
+    }
+
+    &__label {
+        flex: 1;
+        text-align: center;
+        font-size: $font-size-xs;
+        color: $gray-500;
+        @include truncate;
+    }
+}

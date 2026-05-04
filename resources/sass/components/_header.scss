@@ -1,0 +1,202 @@
+@import '../variables';
+@import '../mixins';
+
+.header {
+    height: $header-height;
+    background: $header-bg;
+    border-bottom: 1px solid $border-color;
+    padding: 0 $spacing-6;
+    @include flex-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    &__left {
+        @include flex(row, flex-start, center);
+        gap: $spacing-4;
+    }
+
+    &__toggle {
+        display: none;
+        padding: $spacing-2;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: $gray-600;
+        border-radius: $radius-md;
+
+        &:hover {
+            background: $gray-100;
+        }
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @include respond-to(lg) {
+            display: block;
+        }
+    }
+
+    &__search {
+        position: relative;
+        width: 320px;
+
+        svg {
+            position: absolute;
+            left: $spacing-3;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: $gray-400;
+        }
+
+        input {
+            @include input-base;
+            padding-left: $spacing-10;
+        }
+
+        @include respond-to(md) {
+            display: none;
+        }
+    }
+
+    &__right {
+        @include flex(row, flex-end, center);
+        gap: $spacing-2;
+    }
+
+    &__icon-btn {
+        position: relative;
+        padding: $spacing-2;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: $gray-600;
+        border-radius: $radius-md;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: $gray-100;
+            color: $gray-800;
+        }
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    &__badge {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 8px;
+        height: 8px;
+        background: $danger-color;
+        border-radius: 50%;
+        border: 2px solid $header-bg;
+    }
+
+    &__dropdown {
+        position: relative;
+    }
+
+    &__avatar {
+        @include flex(row, flex-start, center);
+        gap: $spacing-2;
+        padding: $spacing-2;
+        background: none;
+        border: none;
+        cursor: pointer;
+        border-radius: $radius-md;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: $gray-100;
+        }
+    }
+
+    &__avatar-img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: $primary-color;
+        @include flex-center;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: $font-size-sm;
+    }
+
+    &__avatar-info {
+        @include flex(column, center, flex-start);
+
+        @include respond-to(sm) {
+            display: none;
+        }
+    }
+
+    &__avatar-name {
+        font-size: $font-size-sm;
+        font-weight: 500;
+        color: $gray-800;
+    }
+
+    &__avatar-role {
+        font-size: $font-size-xs;
+        color: $gray-500;
+    }
+
+    &__dropdown-menu {
+        position: absolute;
+        top: calc(100% + $spacing-2);
+        right: 0;
+        background: #ffffff;
+        border-radius: $radius-lg;
+        box-shadow: $shadow-lg;
+        border: 1px solid $border-color;
+        min-width: 200px;
+        padding: $spacing-2 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.2s ease;
+
+        &--open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    }
+
+    &__dropdown-item {
+        @include flex(row, flex-start, center);
+        gap: $spacing-3;
+        padding: $spacing-3 $spacing-4;
+        color: $gray-700;
+        font-size: $font-size-sm;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        svg {
+            width: 16px;
+            height: 16px;
+            color: $gray-400;
+        }
+
+        &:hover {
+            background: $gray-50;
+            color: $gray-900;
+        }
+
+        &--danger {
+            color: $danger-color;
+
+            svg {
+                color: $danger-color;
+            }
+        }
+    }
+}

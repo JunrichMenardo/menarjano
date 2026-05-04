@@ -1,0 +1,150 @@
+@import '../variables';
+@import '../mixins';
+
+.table-container {
+    @include card;
+    overflow: hidden;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+
+    th,
+    td {
+        padding: $spacing-3 $spacing-4;
+        text-align: left;
+        border-bottom: 1px solid $border-color;
+    }
+
+    th {
+        font-weight: 600;
+        color: $gray-700;
+        background: $gray-50;
+        text-transform: uppercase;
+        font-size: $font-size-xs;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+    }
+
+    td {
+        color: $gray-600;
+    }
+
+    tr:hover td {
+        background: $gray-50;
+    }
+
+    &__actions {
+        @include flex(row, flex-end, center);
+        gap: $spacing-1;
+    }
+
+    &__action-btn {
+        padding: $spacing-1;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: $gray-400;
+        border-radius: $radius-sm;
+        transition: all 0.2s ease;
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        &:hover {
+            background: $gray-100;
+            color: $gray-600;
+        }
+
+        &--edit:hover {
+            color: $primary-color;
+        }
+
+        &--delete:hover {
+            color: $danger-color;
+        }
+    }
+
+    &__empty {
+        padding: $spacing-12;
+        text-align: center;
+        color: $gray-500;
+
+        svg {
+            width: 48px;
+            height: 48px;
+            color: $gray-300;
+            margin-bottom: $spacing-4;
+        }
+
+        h3 {
+            font-size: $font-size-lg;
+            font-weight: 500;
+            color: $gray-700;
+            margin-bottom: $spacing-2;
+        }
+
+        p {
+            font-size: $font-size-sm;
+            color: $gray-500;
+        }
+    }
+}
+
+// Status badges
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-1;
+    padding: $spacing-1 $spacing-2;
+    font-size: $font-size-xs;
+    font-weight: 500;
+    border-radius: $radius-sm;
+
+    &::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+    }
+
+    &--success {
+        background: rgba($success-color, 0.1);
+        color: $success-color;
+
+        &::before {
+            background: $success-color;
+        }
+    }
+
+    &--warning {
+        background: rgba($warning-color, 0.1);
+        color: $warning-color;
+
+        &::before {
+            background: $warning-color;
+        }
+    }
+
+    &--danger {
+        background: rgba($danger-color, 0.1);
+        color: $danger-color;
+
+        &::before {
+            background: $danger-color;
+        }
+    }
+
+    &--info {
+        background: rgba($info-color, 0.1);
+        color: $info-color;
+
+        &::before {
+            background: $info-color;
+        }
+    }
+}

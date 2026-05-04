@@ -1,0 +1,87 @@
+@import '../variables';
+@import '../mixins';
+
+.btn {
+    @include button-base;
+
+    &--primary {
+        background: $primary-color;
+        color: #ffffff;
+
+        &:hover:not(:disabled) {
+            background: $primary-dark;
+        }
+    }
+
+    &--secondary {
+        background: $gray-100;
+        color: $gray-700;
+        border: 1px solid $gray-200;
+
+        &:hover:not(:disabled) {
+            background: $gray-200;
+        }
+    }
+
+    &--success {
+        background: $success-color;
+        color: #ffffff;
+
+        &:hover:not(:disabled) {
+            background: darken($success-color, 10%);
+        }
+    }
+
+    &--danger {
+        background: $danger-color;
+        color: #ffffff;
+
+        &:hover:not(:disabled) {
+            background: darken($danger-color, 10%);
+        }
+    }
+
+    &--warning {
+        background: $warning-color;
+        color: #ffffff;
+
+        &:hover:not(:disabled) {
+            background: darken($warning-color, 10%);
+        }
+    }
+
+    &--ghost {
+        background: transparent;
+        color: $gray-600;
+
+        &:hover:not(:disabled) {
+            background: $gray-100;
+            color: $gray-800;
+        }
+    }
+
+    &--sm {
+        padding: $spacing-1 $spacing-3;
+        font-size: $font-size-xs;
+    }
+
+    &--lg {
+        padding: $spacing-3 $spacing-6;
+        font-size: $font-size-base;
+    }
+
+    &--icon {
+        padding: $spacing-2;
+        min-width: auto;
+
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+    }
+}
+
+.btn-group {
+    @include flex(row, flex-start, center);
+    gap: $spacing-2;
+}

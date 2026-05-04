@@ -1,0 +1,113 @@
+@import '../variables';
+@import '../mixins';
+
+.toast-container {
+    position: fixed;
+    top: $spacing-4;
+    right: $spacing-4;
+    z-index: 300;
+    @include flex(column, flex-start, stretch);
+    gap: $spacing-3;
+}
+
+.toast {
+    @include flex(row, flex-start, flex-start);
+    gap: $spacing-3;
+    padding: $spacing-4;
+    background: #ffffff;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    border-left: 4px solid;
+    min-width: 300px;
+    max-width: 400px;
+    animation: toastSlideIn 0.3s ease;
+
+    @keyframes toastSlideIn {
+        from {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    &--success {
+        border-left-color: $success-color;
+
+        .toast__icon {
+            color: $success-color;
+        }
+    }
+
+    &--error {
+        border-left-color: $danger-color;
+
+        .toast__icon {
+            color: $danger-color;
+        }
+    }
+
+    &--warning {
+        border-left-color: $warning-color;
+
+        .toast__icon {
+            color: $warning-color;
+        }
+    }
+
+    &--info {
+        border-left-color: $info-color;
+
+        .toast__icon {
+            color: $info-color;
+        }
+    }
+
+    &__icon {
+        flex-shrink: 0;
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    &__content {
+        flex: 1;
+    }
+
+    &__title {
+        font-size: $font-size-sm;
+        font-weight: 600;
+        color: $gray-800;
+        margin-bottom: $spacing-1;
+    }
+
+    &__message {
+        font-size: $font-size-sm;
+        color: $gray-600;
+    }
+
+    &__close {
+        padding: $spacing-1;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: $gray-400;
+        border-radius: $radius-sm;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        &:hover {
+            background: $gray-100;
+            color: $gray-600;
+        }
+    }
+}

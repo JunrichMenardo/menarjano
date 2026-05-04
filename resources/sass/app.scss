@@ -1,0 +1,105 @@
+// Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+// Variables and mixins
+@import 'variables';
+@import 'mixins';
+
+// Components
+@import 'components/sidebar';
+@import 'components/header';
+@import 'components/buttons';
+@import 'components/forms';
+@import 'components/tables';
+@import 'components/cards';
+@import 'components/modals';
+@import 'components/toasts';
+
+// Pages
+@import 'pages/layout';
+@import 'pages/login';
+@import 'pages/dashboard';
+
+// Global styles
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-family;
+    font-size: $font-size-base;
+    line-height: 1.5;
+    color: $gray-800;
+    background-color: $gray-50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+// Loading spinner
+.loading {
+    @include flex-center;
+    min-height: 200px;
+    font-size: $font-size-lg;
+    color: $gray-500;
+
+    &::after {
+        content: '';
+        width: 24px;
+        height: 24px;
+        border: 3px solid $gray-200;
+        border-top-color: $primary-color;
+        border-radius: 50%;
+        animation: spinner 1s linear infinite;
+        margin-left: $spacing-3;
+    }
+}
+
+@keyframes spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Not found page
+.not-found {
+    min-height: calc(100vh - #{$header-height});
+    @include flex-center;
+    flex-direction: column;
+    text-align: center;
+    padding: $spacing-6;
+
+    &__icon {
+        width: 120px;
+        height: 120px;
+        color: $gray-300;
+        margin-bottom: $spacing-6;
+    }
+
+    &__title {
+        font-size: $font-size-3xl;
+        font-weight: 700;
+        color: $gray-800;
+        margin-bottom: $spacing-2;
+    }
+
+    &__text {
+        font-size: $font-size-lg;
+        color: $gray-500;
+        margin-bottom: $spacing-6;
+    }
+}

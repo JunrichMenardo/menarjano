@@ -1,0 +1,144 @@
+@import '../variables';
+@import '../mixins';
+
+.sidebar {
+    width: $sidebar-width;
+    height: 100vh;
+    background: $sidebar-bg;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    @include flex(column, flex-start, stretch);
+    transition: width 0.3s ease;
+
+    &__header {
+        height: $header-height;
+        padding: 0 $spacing-6;
+        @include flex-center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    &__logo {
+        @include flex(row, flex-start, center);
+        gap: $spacing-3;
+        color: #ffffff;
+        font-size: $font-size-lg;
+        font-weight: 600;
+        text-decoration: none;
+
+        svg {
+            width: 32px;
+            height: 32px;
+            color: $primary-color;
+        }
+    }
+
+    &__nav {
+        flex: 1;
+        padding: $spacing-4;
+        overflow-y: auto;
+        @include custom-scrollbar;
+    }
+
+    &__section {
+        margin-bottom: $spacing-6;
+    }
+
+    &__section-title {
+        font-size: $font-size-xs;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: $gray-500;
+        padding: 0 $spacing-3;
+        margin-bottom: $spacing-3;
+    }
+
+    &__menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    &__menu-item {
+        margin-bottom: $spacing-1;
+    }
+
+    &__menu-link {
+        @include flex(row, flex-start, center);
+        gap: $spacing-3;
+        padding: $spacing-3 $spacing-4;
+        color: $sidebar-text;
+        text-decoration: none;
+        border-radius: $radius-md;
+        transition: all 0.2s ease;
+        font-size: $font-size-sm;
+        font-weight: 500;
+
+        svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        &--active {
+            background: $primary-color;
+            color: #ffffff;
+
+            &:hover {
+                background: $primary-dark;
+            }
+        }
+    }
+
+    &__footer {
+        padding: $spacing-4;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    &__user {
+        @include flex(row, flex-start, center);
+        gap: $spacing-3;
+        color: $gray-400;
+        font-size: $font-size-sm;
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    @include respond-to(lg) {
+        transform: translateX(-100%);
+
+        &--open {
+            transform: translateX(0);
+        }
+    }
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+
+    @include respond-to(lg) {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+
+        &--visible {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
